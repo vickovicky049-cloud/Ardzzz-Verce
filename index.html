@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ardzzz Verce</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:black;
+    color:white;
+}
+
+/* Background Video */
+.bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+/* Center Layout */
+.center{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Main Box */
+.box{
+    width:320px;
+    padding:25px;
+    border:2px solid white;
+    border-radius:25px;
+    backdrop-filter: blur(12px);
+    text-align:center;
+}
+
+/* Logo */
+.logo{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:3px solid white;
+    object-fit:cover;
+    margin:0 auto 20px auto;
+}
+
+/* Input */
+.input-group{
+    display:flex;
+    align-items:center;
+    border:2px solid white;
+    border-radius:15px;
+    margin-bottom:15px;
+    padding:10px 12px;
+    height:45px;
+}
+
+.input-group img{
+    width:20px;
+    margin-right:10px;
+}
+
+.input-group input{
+    width:100%;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:white;
+}
+
+/* Button */
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:black;
+    font-weight:bold;
+    margin-top:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#ddd;
+}
+
+/* Thumbnail Box */
+.thumb-box{
+    width:100%;
+    height:170px;
+    border:2px solid white;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.thumb-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Loading Screen */
+.loading{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+}
+
+/* Loading Video Box (PAS DALAM KOTAK) */
+.loading-video-box{
+    width:220px;
+    height:220px;
+    border:2px solid white;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.loading-video-box video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.loading-text{
+    font-size:22px;
+    letter-spacing:3px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<video class="bg-video" autoplay muted loop playsinline>
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<!-- LOGIN -->
+<div class="center" id="loginPage">
+    <div class="box">
+        <img src="fwl.jpg" class="logo">
+        <h2>please log in</h2>
+
+        <div class="input-group">
+            <img src="j1.jpg">
+            <input type="text" id="username" placeholder="Username">
+        </div>
+
+        <div class="input-group">
+            <img src="j2.jpg">
+            <input type="password" id="password" placeholder="Password">
+        </div>
+
+        <button class="btn" onclick="login()">LOGIN</button>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="center" id="dashboard" style="display:none;">
+    <div class="box">
+        <img src="fwl.jpg" class="logo">
+
+        <div class="thumb-box">
+            <img src="tumbail.jpg">
+        </div>
+
+        <h3>MENU MURBUG</h3>
+
+        <button class="btn" onclick="openGroup()">MURBUG</button>
+        <button class="btn" onclick="openGroup()">AKSES ADMIN</button>
+        <button class="btn" onclick="openGroup()">PASANG SC</button>
+        <button class="btn" onclick="logout()">LOGIN OUT</button>
+    </div>
+</div>
+
+<!-- LOADING -->
+<div class="loading" id="loading">
+    <div class="loading-video-box">
+        <video id="loadingVideo" playsinline>
+            <source src="secren.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="loading-text">Ardzzz Verce</div>
+</div>
+
+<script>
+const telegramLink = "https://t.me/+93J9n4ZFwy4xMTI1";
+
+function login(){
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if(user === "VIKK" && pass === "201213"){
+        document.getElementById("loginPage").style.display="none";
+        const loading = document.getElementById("loading");
+        const video = document.getElementById("loadingVideo");
+
+        loading.style.display="flex";
+        video.currentTime = 0;
+        video.muted = false;
+        video.play().catch(()=>{});
+
+        video.onended = function(){
+            loading.style.display="none";
+            document.getElementById("dashboard").style.display="flex";
+        };
+    } else {
+        alert("Username atau Password Salah!");
+    }
+}
+
+function logout(){
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("loginPage").style.display="flex";
+}
+
+function openGroup(){
+    window.open(telegramLink, "_blank");
+}
+</script>
+
+</body>
+</html>
